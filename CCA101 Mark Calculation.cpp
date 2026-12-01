@@ -13,8 +13,8 @@ ofstream outFile;
 double CW_contribution [100];
 double finalPrediction[100][7]; 
 double totalCW = 0;
-string garde [7] = { "A+", "A", "B+", "B", "B-", "C+", "C" };
-int range [7] = {40, 46, 52, 58, 64, 70, 80};
+string grade [7] = { "A", "A-", "B+", "B", "B-", "C+", "C" };
+int range[7] = {80, 70, 64, 58, 52, 46, 40};
 int weight[6] = {10, 8, 10, 8, 8, 6};
 
 
@@ -43,7 +43,7 @@ int main ()
 	}
 	
 	CW_calculation();
-	predictinGred ();
+	predictionGred ();
 	
 	int option;
 	
@@ -79,7 +79,7 @@ int main ()
 					break;
 				}
 				
-			defualt:
+			default:
 				cout <<"wrong option\n";
 				break;
 			
@@ -87,8 +87,7 @@ int main ()
 		
 	}
 	while (option != 4);
-	
-	return 0;
+		return 0;
 }
 
 void menu()
@@ -99,7 +98,7 @@ void menu()
 	cout << "(1) Overall result prediction\n";
 	cout << "(2) Individual result\n";
 	cout << "(3) Class statistic\n";
-	cout << "(4) Exit\n";
+	cout << "(4) Generate reports and exit\n";
 	cout << "===================================\n";
 }
 
@@ -113,25 +112,26 @@ bool data ()
 	{
 		return false;
 	}
-
-		
-		while (inFile >> matrix[totalStudent] >> name[totalStudent];)
+	else
+	{
+		while (inFile >> matrix[totalStudent])
 		{
-			
-			for(int i=0; i<6; i++)
-			{
-				inFile >> CWmark[totalStudent][i]]);
-			}
-			
-			totalStudent ++;
-			
+ 		   inFile >> ws;   // ws(white space) use to skip space, tab, newline 
+
+  		   getline(inFile, name[totalStudent], '\t');
+
+  			  for (int i = 0; i < 6; i++)
+  			  {
+  		      inFile >> CWmark[totalStudent][i];
+   			  }
+  		   totalStudent++;
 		}
-	
-	
+	}
 	inFile.close();
+	return true;
 }
 
-void overal_prediction ()
+void overall_prediction ()
 {
 	CW_calculation ();
 	predictionGred ();
@@ -143,12 +143,12 @@ void overal_prediction ()
 
 	cout << left << setw(12)
 		 << "ID" << setw(30)
-		 << "NAME" << setw(10)
+		 << "NAME" << setw(12)
 		 << "CW Mark";
 	
 	for (int j=0; j<7; j++)
 	{
-		cout << setw(10) << grade[j];
+		cout << setw(9) << grade[j]<<"\t";
 	}
 	
 	cout << "\n-----------------------------------------------------------------------------\n";
@@ -162,15 +162,15 @@ void overal_prediction ()
              << fixed << setprecision(2)
              << setw(10) << CW_contribution[i];
 
-		for (int j=0; j<6; j++)
+		for (int j=0; j<7; j++)
 		{
-			if (finalPrediction[i][0] >= 40)
+			if (finalPrediction[i][j] <=0 )
 			{
-				cout << setw(10) << "Achieve";
+				cout <<left<< setw(10) << "Achieved\t";
 			}
 			else 
 			{
-				cout << fixed << setprecision(2) << setw(10) << finalPrediction[i][j] << "\t";
+				cout <<left<< fixed << setprecision(2) << setw(10) << finalPrediction[i][j] << "\t";
 			}
 		}	
 		
@@ -195,7 +195,8 @@ void individual_result()
 	{
 		if (matrix[i] == id)
 		{
-			cout << "===============================================================\n";
+			found = true;
+			cout << "\n===============================================================\n";
 			cout << "CCA101 STUDENT PERFORMANCE REPORT\n";
 			cout << "===============================================================\n\n";
 			
@@ -218,23 +219,23 @@ void individual_result()
 				}
 				else if (j == 2)
 				{
-					cout << "CW1 - Test                     : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
+					cout << "CW3 - Test                     : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
 				}
 				else if (j == 3)
 				{
-					cout << "CW1 - Timed Programming 2      : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
+					cout << "CW4 - Timed Programming 2      : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
 				}
 				else if (j==4)
 				{
-					cout << "CW1 - Report-Based Programming : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
+					cout << "CW5 - Report-Based Programming : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
 				}
 				else if (j==5)
 				{
-					cout << "CW1 - Weekly Programming       : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
+					cout << "CW6 - Weekly Programming       : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
 				}
 			}
 			
-			cout << "Coursework Contribution (50%)          : "  << fixed << setprecision(2) << CW_contribution << endl;
+			cout << "Coursework Contribution (50%)  : "  << fixed << setprecision(2) << CW_contribution[i] << endl;
 			
 			cout << "-----------------------------------------------------------------------------\n";
 			cout << "FINAL EXAMINATION PREDICTION\n";
@@ -247,18 +248,18 @@ void individual_result()
 				 
 			for (int m=0; m<7; m++)
 			{
-				cout << left << setw(15) << garde[m]
+				cout << left << setw(15) << grade[m]
                      << setw(22) << range[m];
                      
-				if (finalPrediction[i][0] >= 40)
+				if (finalPrediction[i][m] <= 0)
 				{
-					cout << setw(10) << "Achieve";
+					cout << "Achieve";
 				}
                 else 
 				{
-					cout << fixed << setprecision(2) << setw(10) << finalPrediction[i][j] << "\t";
+					cout << fixed << setprecision(2) << setw(10) << finalPrediction[i][m] << "\t";
 				}
-
+				cout << endl;
 			}
 			
 			cout << "\n-----------------------------------------------------------------------------\n";
@@ -266,10 +267,11 @@ void individual_result()
 	 		cout << "-----------------------------------------------------------------------------\n";
 				 
 			cout << "Current Standing : " << standing (i) << endl;
-			cout << "Risk Category    : " << risk (i) << "\t\t";
+			cout << "Risk Category    : " << risk (i) << endl ;
 			
-			cout << "Remarks:\n" << remark(i); 
+			cout << "Remarks:\n" << remark(i)<< "\n\n"; 
 		}
+		i ++;
 	}
 	
 	if (!found)
@@ -288,21 +290,22 @@ void class_statistic ()
 	
 	classCalcul ();
 	
-	studentRisk ();
+	studentsRisk ();
+	cout << endl;
 }
 
 void CW_calculation ()
 {
+	totalCW = 0; // reset total 
 	int i=0;
-	int j=0;
 	
 	while (i<totalStudent)
 	{
 		CW_contribution[i] = 0;
 		
-		for (;j<7; j++)
+		for (int j=0; j<6; j++)
 		{
-			CW_contribution[i] += (CWmark[i][j])*(weight[j]);
+			CW_contribution[i] += (CWmark[i][j])*(weight[j])/100.0;
 		}
 		
 		totalCW=totalCW + CW_contribution[i];
@@ -313,11 +316,10 @@ void CW_calculation ()
 void predictionGred ()
 {
 	int i=0;
-	int j=0;
 	
 	while(i<totalStudent)
 	{
-		for (;j<7; j++)
+		for (int j=0;j<7; j++)
 		{
 			finalPrediction[i][j] = (range[j] - CW_contribution[i]) / 0.5;
 		}
@@ -331,7 +333,7 @@ string standing (int index)
 	
 	if (test >= 40)
 	{
-		return "Exelllent";
+		return "Excelllent";
 	}
 	else if (test >= 35)
 	{
@@ -361,7 +363,7 @@ string risk (int index)
 	} 
 	else if (paperGet_C >= 45)
 	{
-		return "Modarate risk";
+		return "Moderate risk";
 	}
 	else 
 	{
@@ -371,11 +373,9 @@ string risk (int index)
 
 string remark (int index)
 {
-	double test = CW_contribution[index];
-	
 	double paper_C = finalPrediction[index][6];
 	
-	if (test >= 40 || test >=35) && (paper_C < 45 || paper_C < 55))
+	if (paper_C <=0)
 	{
 		return "You are performing well in the coursework component. Securing a pass or a grade C is already guaranteed based on your current coursework performance.";
 	}
@@ -385,8 +385,14 @@ string remark (int index)
 	}
 }
 
-void classCalcul(
+void classCalcul()
 {
+	 if (totalStudent == 0)
+    {
+        cout << "No student data available.\n";
+        return;
+    }
+	
 	int i=0;
 	double highCW = CW_contribution[0];
 	double lowestCW = CW_contribution[0];
@@ -401,7 +407,7 @@ void classCalcul(
 		{
 			highCW = CW_contribution[i];
 		}
-		else if (CW_contribution[i] < lowestCW)
+		if (CW_contribution[i] < lowestCW)
 		{
 			lowestCW = CW_contribution[i];
 		}
@@ -412,7 +418,7 @@ void classCalcul(
 	cout << "The Lowest Course Work Contribution  : " << fixed << setprecision(2) << lowestCW << endl;
 }
 
-void studentRisk ()
+void studentsRisk ()
 {
 	int exellents =0;
 	int goods =0;
@@ -438,6 +444,7 @@ void studentRisk ()
 		{
 			weak ++;
 		}
+		i++;
 	}
 	
 	cout << "\nSTUDENT PERFORMANCE\n";
@@ -445,11 +452,11 @@ void studentRisk ()
 	cout << "Total Exellent Students : " << exellents << endl;
 	cout << "Total Good Students     : " << goods << endl;
 	cout << "Total Average Students  : " << average << endl;
-	cout << "Total Weak Students     : " << weak << ednl;
+	cout << "Total Weak Students     : " << weak << endl;
 	
 }
 
-void overalPrediction_report ()
+void overallPrediction_report ()
 {
 	outFile.open("prediction_report.txt");
 	
@@ -465,10 +472,11 @@ void overalPrediction_report ()
 		 
 	for (int j=0; j<7; j++)
 	{
-		outFile << setw(10) << grade[j];
+		outFile << setw(9) << grade[j] << "\t";
 	}
-		 
-	outFile << "-----------------------------------------------------------------------------\n";
+	
+	outFile << endl;
+	outFile << "----------------------------------------------------------------------------------------------------------------------------------------------------------\n";
 
 	
 	while (i<totalStudent)
@@ -477,24 +485,24 @@ void overalPrediction_report ()
              << setw(12) << matrix[i]
              << setw(30) << name[i]
              << fixed << setprecision(2) 
-             << setw(10 << )CW_contribution[i];
+             << setw(10) << CW_contribution[i];
 
-		for (int j=0; j<6; j++)
+		for (int j=0; j<7; j++)
 		{
-			if (finalPrediction[i][0] >= 40)
+			if (finalPrediction[i][j] <=0)
 			{
-				outFile << "Achieve\t";
+				outFile << setw(10) <<  "Achieved\t";
 			}
 			else 
 			{
-				outFile << fixed << setprecision(2) << finalPrediction[i][j] << "\t";
+				outFile << fixed << setprecision(2) << setw(9) << finalPrediction[i][j] << "\t";
 			}
 		}	
 		
 		outFile << endl;
 		i++;	
 	}
-	outFile << "=============================================================\n\n";
+	outFile << "=========================================================================================================================================================\n\n";
 	
 	outFile.close();
 }
@@ -505,7 +513,8 @@ void individualResult_report()
 	
 	while (i<totalStudent)
 	{
-		outFile.open(matrix[i] + ".txt");
+		string id = to_string(matrix[i]) + ".txt";
+		outFile.open(id.c_str());
 		
 			outFile << "===============================================================\n";
 			outFile << "CCA101 STUDENT PERFORMANCE REPORT\n";
@@ -530,23 +539,23 @@ void individualResult_report()
 				}
 				else if (j == 2)
 				{
-					outFile << "CW1 - Test                     : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
+					outFile << "CW3 - Test                     : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
 				}
 				else if (j == 3)
 				{
-					outFile << "CW1 - Timed Programming 2      : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
+					outFile << "CW4 - Timed Programming 2      : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
 				}
 				else if (j==4)
 				{
-					outFile << "CW1 - Report-Based Programming : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
+					outFile << "CW5 - Report-Based Programming : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
 				}
 				else if (j==5)
 				{
-					outFile << "CW1 - Weekly Programming       : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
+					outFile << "CW6 - Weekly Programming       : "  << fixed << setprecision(2) << CWmark[i][j] << endl;
 				}
 			}
 			
-			outFile << "Coursework Contribution (50%)          : "  << fixed << setprecision(2) << CW_contribution << endl;
+			outFile << "Coursework Contribution (50%)  : "  << fixed << setprecision(2) << CW_contribution[i] << endl;
 			
 			outFile << "-----------------------------------------------------------------------------\n";
 			outFile << "FINAL EXAMINATION PREDICTION\n";
@@ -559,18 +568,18 @@ void individualResult_report()
 				 
 			for (int m=0; m<7; m++)
 			{
-				outFile << left << setw(15) << garde[m]
+				outFile << left << setw(15) << grade[m]
                   	    << setw(22) << range[m];
 				
-				 if (finalPrediction[i][0] >= 40)
+				 if (finalPrediction[i][m] <= 0)
 				{
-					ouFile <<  "Achieve";
+					outFile <<  "Achieved";
 				}
                 else 
 				{
-					outFile << fixed << setprecision(2) << setw(10) << finalPrediction[i][j] << "\t";
+					outFile << fixed << setprecision(2) << setw(10) << finalPrediction[i][m] << "\t";
 				}
-
+			outFile << endl;
 			}
 			
 			outFile << "\n-----------------------------------------------------------------------------\n";
@@ -578,11 +587,12 @@ void individualResult_report()
 	 		outFile << "-----------------------------------------------------------------------------\n";
 				 
 			outFile << "Current Standing : " << standing (i) << endl;
-			outFile << "Risk Category    : " << risk (i) << "\t\t";
+			outFile << "Risk Category    : " << risk (i) <<endl;
 			
-			outFile << "Remarks:\n" << remark(i); 
+			outFile << "Remarks:\n" << remark(i) << endl; 
 			
 			outFile.close();
+			i++;
 		}
 
 }
