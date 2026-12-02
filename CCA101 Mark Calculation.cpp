@@ -4,10 +4,11 @@
 #include <fstream>
 using namespace std;
 
-int CWmark [100][6];
+// Global variables 
+int CWmark [100][6]; // 6CW can be save for 100 student
 int matrix [100];
 string name [100];
-int totalStudent = 0;
+int totalStudent = 0; 
 ifstream inFile;
 ofstream outFile;
 double CW_contribution [100];
@@ -17,7 +18,7 @@ string grade [7] = { "A", "A-", "B+", "B", "B-", "C+", "C" };
 int range[7] = {80, 70, 64, 58, 52, 46, 40};
 int weight[6] = {10, 8, 10, 8, 8, 6};
 
-
+//funtions prototype
 void menu ();
 bool data ();
 void overall_prediction ();
@@ -33,17 +34,17 @@ void studentsRisk ();
 void overallPrediction_report ();
 void individualResult_report();
 
-
+// test file, do calculation and accept input for menu 
 int main ()
 {
-	if (!data())
+	if (!data()) // data can be read or not 
 	{
 		cout << "Can't open the file";
 		return 0;
 	}
 	
-	CW_calculation();
-	predictionGred ();
+	CW_calculation(); // start course work calculation 
+	predictionGred ();// start prediction Gred calculation
 	
 	int option;
 	
@@ -58,38 +59,38 @@ int main ()
 		switch(option)
 		{
 			case 1:
-				overall_prediction ();
+				overall_prediction (); // display (1) Overall result prediction
 				break;
 				
 			case 2:
-				individual_result ();
+				individual_result (); // (2) Individual result
 				break;
 				
 			case 3:
-				class_statistic ();
+				class_statistic (); //(3) Class statistic
 				break;
 				
 			case 4:
 				{
 					cout << "Generate files\n";
-					overallPrediction_report ();
-					individualResult_report();
-					
+					overallPrediction_report (); // create Overall result prediction file 
+					individualResult_report(); // create Individual result file 	
 					cout << "Files generated successfully.\n";
 					break;
 				}
 				
 			default:
-				cout <<"wrong option\n";
+				cout <<"wrong option\n"; // display if option less 1 or more than 4 
 				break;
 			
 		}
 		
 	}
-	while (option != 4);
+	while (option != 4); // stop when option is 4
 		return 0;
 }
 
+// display what menu have
 void menu()
 {
 	cout << "-----------------------------------\n";
@@ -102,25 +103,24 @@ void menu()
 	cout << "===================================\n";
 }
 
+//read file, store in array
 bool data ()
 {
-	bool file;
-	
 	inFile.open("student.txt");
 	
-	if (!inFile)
+	if (!inFile) // test if wrong file
 	{
-		return false;
+		return false; 
 	}
 	else
 	{
-		while (inFile >> matrix[totalStudent])
+		while (inFile >> matrix[totalStudent]) // accept the matrix number 
 		{
  		   inFile >> ws;   // ws(white space) use to skip space, tab, newline 
 
-  		   getline(inFile, name[totalStudent], '\t');
+  		   getline(inFile, name[totalStudent], '\t'); //accept name of the student with space
 
-  			  for (int i = 0; i < 6; i++)
+  			  for (int i = 0; i < 6; i++) // loop for 6 CW 
   			  {
   		      inFile >> CWmark[totalStudent][i];
    			  }
@@ -131,11 +131,9 @@ bool data ()
 	return true;
 }
 
+//dispaly all student datas, CW contribution mark and prediction of each gred 
 void overall_prediction ()
-{
-	CW_calculation ();
-	predictionGred ();
-	
+{	
 	int i=0;
 	cout << "=============================================================\n";
 	cout << "CCA101 FINAL EXAMINATION PREDICTION REPORT\n";
@@ -146,27 +144,27 @@ void overall_prediction ()
 		 << "NAME" << setw(12)
 		 << "CW Mark";
 	
-	for (int j=0; j<7; j++)
+	for (int j=0; j<7; j++) // loop display all grade
 	{
-		cout << setw(9) << grade[j]<<"\t";
+		cout << setw(9) << grade[j]<<"\t"; 
 	}
 	
-	cout << "\n-----------------------------------------------------------------------------\n";
+	cout << "\n----------------------------------------------------------------------------------------------------------------------------------------------------------\n";
 
 	
-	while (i<totalStudent)
+	while (i<totalStudent) // loop display each student data
 	{
 		cout << left
-             << setw(12) << matrix[i]
+             << setw(12) << matrix[i] 
              << setw(30) << name[i]
              << fixed << setprecision(2)
              << setw(10) << CW_contribution[i];
 
-		for (int j=0; j<7; j++)
+		for (int j=0; j<7; j++) //loop either prediction gred is already c due to CW contribution 
 		{
-			if (finalPrediction[i][j] <=0 )
+			if (finalPrediction[i][j] <=0 ) // condition prediction gred already achieved (CW_contribution already get pass the grade)
 			{
-				cout <<left<< setw(10) << "Achieved\t";
+				cout <<left<< setw(10) << "Achieved\t"; 
 			}
 			else 
 			{
@@ -177,10 +175,11 @@ void overall_prediction ()
 		cout << endl;
 		i++;	
 	}
-	cout << "=============================================================\n\n";
+	cout << "==============================================================================================================================================================\n\n";
 
 }
 
+//Display individual result based on matreix number entered
 void individual_result()
 {
 	int id;
@@ -191,9 +190,9 @@ void individual_result()
 	
 	int i=0;
 	
-	while (i<totalStudent && !found)
+	while (i<totalStudent && !found) // loop start searching student 
 	{
-		if (matrix[i] == id)
+		if (matrix[i] == id) // looking if matrix stored have what user loking for 
 		{
 			found = true;
 			cout << "\n===============================================================\n";
@@ -207,7 +206,7 @@ void individual_result()
 			cout << "COURSEWORK PERFORMANCE\n";
 			cout << "-----------------------------------------------------------------------------\n";
 
-			for (int j=0; j<6; j++)
+			for (int j=0; j<6; j++) // loop display all CW 
 			{
 				if (j==0)
 				{
@@ -246,14 +245,14 @@ void individual_result()
 				 << "Target Overall Mark"
 				 << "Required Final Exam Mark\n";
 				 
-			for (int m=0; m<7; m++)
+			for (int m=0; m<7; m++) //loop display grade and range and the prediction to get the each grade
 			{
 				cout << left << setw(15) << grade[m]
                      << setw(22) << range[m];
                      
-				if (finalPrediction[i][m] <= 0)
+				if (finalPrediction[i][m] <= 0) // // condition prediction gred already achieved (CW_contribution already get pass the grade) 
 				{
-					cout << "Achieve";
+					cout << "Achieved";
 				}
                 else 
 				{
@@ -274,12 +273,13 @@ void individual_result()
 		i ++;
 	}
 	
-	if (!found)
+	if (!found) // check if user enter the right matrix number
 	{
 		cout << "\nStudnet ID not found!\n";
 	}
 }
 
+//class data
 void class_statistic ()
 {
 	cout << "===============================================================\n";
@@ -294,6 +294,7 @@ void class_statistic ()
 	cout << endl;
 }
 
+//calculation for CW contributuon
 void CW_calculation ()
 {
 	totalCW = 0; // reset total 
@@ -301,32 +302,34 @@ void CW_calculation ()
 	
 	while (i<totalStudent)
 	{
-		CW_contribution[i] = 0;
+		CW_contribution[i] = 0; // every new student start CW contribution with 0
 		
-		for (int j=0; j<6; j++)
+		for (int j=0; j<6; j++) // loop calculate CW contribution with all CW mark * thier weight
 		{
-			CW_contribution[i] += (CWmark[i][j])*(weight[j])/100.0;
+			CW_contribution[i] += (CWmark[i][j])*(weight[j]/100.0); // start calculation
 		}
 		
-		totalCW=totalCW + CW_contribution[i];
+		totalCW=totalCW + CW_contribution[i]; // calculate total CW contribution of this class
 		i++;
 	}
 }
 
+// prediction calculation
 void predictionGred ()
 {
 	int i=0;
 	
-	while(i<totalStudent)
+	while(i<totalStudent) // loop for every students
 	{
-		for (int j=0;j<7; j++)
+		for (int j=0;j<7; j++) //loop to store prediction
 		{
-			finalPrediction[i][j] = (range[j] - CW_contribution[i]) / 0.5;
+			finalPrediction[i][j] = (range[j] - CW_contribution[i]) / 0.5; // calculation paper needed to get minimum mark of each gred 
 		}
 		i++;
 	}
 }
 
+// return standing based on CW contribution
 string standing (int index)
 {
 	double test = CW_contribution[index];
@@ -349,9 +352,10 @@ string standing (int index)
 	}
 }
 
+//return risk base on final prediction
 string risk (int index)
 {
-	double paperGet_C = finalPrediction[index][6];
+	double paperGet_C = finalPrediction[index][6]; // minimun paper get C, index is the student looking for and 6 is the grade C 
 	
 	if (paperGet_C >= 70)
 	{
@@ -371,6 +375,7 @@ string risk (int index)
 	}
 }
 
+//return remark based on final prediction 
 string remark (int index)
 {
 	double paper_C = finalPrediction[index][6];
@@ -385,17 +390,12 @@ string remark (int index)
 	}
 }
 
+// calculation for data class 
 void classCalcul()
 {
-	 if (totalStudent == 0)
-    {
-        cout << "No student data available.\n";
-        return;
-    }
-	
 	int i=0;
-	double highCW = CW_contribution[0];
-	double lowestCW = CW_contribution[0];
+	double highCW = CW_contribution[0];  //declare highest CW is the first student
+	double lowestCW = CW_contribution[0]; //declare lowest CW is the first student
 	
 	double AVG_CW = totalCW / totalStudent;
 	
@@ -403,11 +403,11 @@ void classCalcul()
 
 	while (i<totalStudent)
 	{
-		if(CW_contribution[i] > highCW)
+		if(CW_contribution[i] > highCW) //compare comtribution other student with the highest CW
 		{
 			highCW = CW_contribution[i];
 		}
-		if (CW_contribution[i] < lowestCW)
+		if (CW_contribution[i] < lowestCW) //compare comtribution other student with the lowest CW
 		{
 			lowestCW = CW_contribution[i];
 		}
@@ -418,6 +418,7 @@ void classCalcul()
 	cout << "The Lowest Course Work Contribution  : " << fixed << setprecision(2) << lowestCW << endl;
 }
 
+// calculation of total student based on thier risk
 void studentsRisk ()
 {
 	int exellents =0;
@@ -456,9 +457,10 @@ void studentsRisk ()
 	
 }
 
+// create file for overall prediction
 void overallPrediction_report ()
 {
-	outFile.open("prediction_report.txt");
+	outFile.open("prediction_report.txt"); //create prediction report file
 	
 	int i=0;
 	outFile << "=============================================================\n";
@@ -507,14 +509,15 @@ void overallPrediction_report ()
 	outFile.close();
 }
 
+//create each student file report based on matrix number
 void individualResult_report()
 {
 	int i=0;
 	
 	while (i<totalStudent)
 	{
-		string id = to_string(matrix[i]) + ".txt";
-		outFile.open(id.c_str());
+		string id = to_string(matrix[i]) + ".txt"; //convert integer to string
+		outFile.open(id.c_str()); // convert string to char 
 		
 			outFile << "===============================================================\n";
 			outFile << "CCA101 STUDENT PERFORMANCE REPORT\n";
