@@ -14,9 +14,9 @@ ofstream outFile;
 double CW_contribution [100];
 double finalPrediction[100][7]; 
 double totalCW = 0;
-string grade [7] = { "A", "A-", "B+", "B", "B-", "C+", "C" };
-int range[7] = {80, 70, 64, 58, 52, 46, 40};
-int weight[6] = {10, 8, 10, 8, 8, 6};
+const string grade [7] = { "A", "A-", "B+", "B", "B-", "C+", "C" };
+const int THRESHOLD[7] = {80, 70, 64, 58, 52, 46, 40}; // Threshold grade
+const int weight[6] = {10, 8, 10, 8, 8, 6};
 
 //funtions prototype
 void menu ();
@@ -245,10 +245,10 @@ void individual_result()
 				 << "Target Overall Mark"
 				 << "Required Final Exam Mark\n";
 				 
-			for (int m=0; m<7; m++) //loop display grade and range and the prediction to get the each grade
+			for (int m=0; m<7; m++) //loop display grade and THRESHOLD and the prediction to get the each grade
 			{
 				cout << left << setw(15) << grade[m]
-                     << setw(22) << range[m];
+                     << setw(22) << THRESHOLD[m];
                      
 				if (finalPrediction[i][m] <= 0) // // condition prediction gred already achieved (CW_contribution already get pass the grade) 
 				{
@@ -306,13 +306,15 @@ void CW_calculation ()
 		
 		for (int j=0; j<6; j++) // loop calculate CW contribution with all CW mark * thier weight
 		{
-			CW_contribution[i] += (CWmark[i][j])*(weight[j]/100.0); // start calculation
+			CW_contribution[i] += (static_cast<double>(CWmark[i][j])*(weight[j]/100.0)); // start calculation
 		}
 		
 		totalCW=totalCW + CW_contribution[i]; // calculate total CW contribution of this class
 		i++;
 	}
 }
+
+//double marksNeeded()
 
 // prediction calculation
 void predictionGred ()
@@ -323,7 +325,7 @@ void predictionGred ()
 	{
 		for (int j=0;j<7; j++) //loop to store prediction
 		{
-			finalPrediction[i][j] = (range[j] - CW_contribution[i]) / 0.5; // calculation paper needed to get minimum mark of each gred 
+			finalPrediction[i][j] = (THRESHOLD[j] - CW_contribution[i]) * 0.5; // calculation paper needed to get minimum mark of each gred 
 		}
 		i++;
 	}
@@ -572,7 +574,7 @@ void individualResult_report()
 			for (int m=0; m<7; m++)
 			{
 				outFile << left << setw(15) << grade[m]
-                  	    << setw(22) << range[m];
+                  	    << setw(22) << THRESHOLD[m];
 				
 				 if (finalPrediction[i][m] <= 0)
 				{
