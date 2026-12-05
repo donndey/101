@@ -14,12 +14,12 @@ void rangeStudent [100][7];
 int totalStudent = 0; 
 ifstream inFile;
 ofstream outFile;
-double CW_contribution [100];
+double CW_Total [100];
 double finalPrediction[100][7]; 
 double totalCW = 0;
-string grade [7] = { "A", "A-", "B+", "B", "B-", "C+", "C" };
-int range[7] = {80, 70, 64, 58, 52, 46, 40};
-int weight[6] = {10, 8, 10, 8, 8, 6};
+const string GRADE [7] = { "A", "A-", "B+", "B", "B-", "C+", "C" };
+const int THRESHOLD[7] = {80, 70, 64, 58, 52, 46, 40}; // THRESHOLD GRADE
+const int WEIGHT[6] = {10, 8, 10, 8, 8, 6};
 
 //funtions prototype
 void menu ();
@@ -153,7 +153,7 @@ void overall_prediction ()
 	
 	for (int j=0; j<7; j++) // loop display all grade
 	{
-		cout << setw(9) << grade[j]<<"\t"; 
+		cout << setw(9) << GRADE[j]<<"\t"; 
 	}
 	
 	cout << "\n----------------------------------------------------------------------------------------------------------------------------------------------------------\n";
@@ -165,11 +165,11 @@ void overall_prediction ()
              << setw(12) << matrix[i] 
              << setw(30) << name[i]
              << fixed << setprecision(2)
-             << setw(10) << CW_contribution[i];
+             << setw(10) << CW_Total[i];
 
 		for (int j=0; j<7; j++) //loop either prediction gred is already c due to CW contribution 
 		{
-			if (finalPrediction[i][j] <=0 ) // condition prediction gred already achieved (CW_contribution already get pass the grade)
+			if (finalPrediction[i][j] <=0 ) // condition prediction gred already achieved (CW_Total already get pass the grade)
 			{
 				cout <<left<< setw(10) << "Achieved\t"; 
 			}
@@ -241,7 +241,7 @@ void individual_result()
 				}
 			}
 			
-			cout << "Coursework Contribution (50%)  : "  << fixed << setprecision(2) << CW_contribution[i] << endl;
+			cout << "Coursework Contribution (50%)  : "  << fixed << setprecision(2) << CW_Total[i] << endl;
 			
 			cout << "-----------------------------------------------------------------------------\n";
 			cout << "FINAL EXAMINATION PREDICTION\n";
@@ -252,12 +252,12 @@ void individual_result()
 				 << "Target Overall Mark"
 				 << "Required Final Exam Mark\n";
 				 
-			for (int m=0; m<7; m++) //loop display grade and range and the prediction to get the each grade
+			for (int m=0; m<7; m++) //loop display grade and THRESHOLD and the prediction to get the each grade
 			{
-				cout << left << setw(15) << grade[m]
-                     << setw(22) << range[m];
+				cout << left << setw(15) << GRADE[m]
+                     << setw(22) << THRESHOLD[m];
                      
-				if (finalPrediction[i][m] <= 0) // // condition prediction gred already achieved (CW_contribution already get pass the grade) 
+				if (finalPrediction[i][m] <= 0) // // condition prediction gred already achieved (CW_Total already get pass the GRADE) 
 				{
 					cout << "Achieved";
 				}
@@ -282,7 +282,7 @@ void individual_result()
 	
 	if (!found) // check if user enter the right matrix number
 	{
-		cout << "\nStudnet ID not found!\n";
+		cout << "\nStudent ID not found!\n";
 	}
 }
 
@@ -301,7 +301,7 @@ void class_statistic ()
 	cout << endl;
 }
 
-//calculation for CW contributuon
+//calculation for CW total contribution
 void CW_calculation ()
 {
 	totalCW = 0; // reset total 
@@ -309,18 +309,19 @@ void CW_calculation ()
 	
 	while (i<totalStudent)
 	{
-		CW_contribution[i] = 0; // every new student start CW contribution with 0
+		CW_Total[i] = 0; // every new student start CW contribution with 0
 		
-		for (int j=0; j<6; j++) // loop calculate CW contribution with all CW mark * thier weight
+		for (int j=0; j<6; j++) // loop calculate CW contribution with all CW mark * their WEIGHT
 		{
-			CW_contribution[i] += (static_cast<double>(CWmark[i][j])*(weight[j]/100.0)); // start calculation
+			CW_Total[i] += (static_cast<double>(CWmark[i][j])*(WEIGHT[j]/100.0)); // start calculation
 		}
 		
-		totalCW=totalCW + CW_contribution[i]; // calculate total CW contribution of this class
+		totalCW=totalCW + CW_Total[i]; // calculate total CW contribution of this class
 		i++;
 	}
 }
 
+<<<<<<< HEAD
 void marksNeeded()
 {
     for (int i=0; i<totalStudent; i+)
@@ -344,12 +345,25 @@ void predictionGred ()
 		}
 		i++;
 	}
+=======
+// prediction calculation
+void predictionGred ()
+{
+    for (int i = 0; i < totalStudent; i++)
+    {
+        for (int j = 0; j < 7; j++)
+        {
+            // exam is out of 100 and worth 50%
+            finalPrediction[i][j] = (THRESHOLD[j] - CW_Total[i]);
+        }
+    }
+>>>>>>> 60d4bdac45b1aeaa9c155ea564211c43ca09e557
 }
 
 // return standing based on CW contribution
 string standing (int index)
 {
-	double test = CW_contribution[index];
+	double test = CW_Total[index];
 	
 	if (test >= 40)
 	{
@@ -372,7 +386,7 @@ string standing (int index)
 //return risk base on final prediction
 string risk (int index)
 {
-	double paperGet_C = finalPrediction[index][6]; // minimun paper get C, index is the student looking for and 6 is the grade C 
+	double paperGet_C = finalPrediction[index][6]; // minimun paper get C, index is the student looking for and 6 is the GRADE C 
 	
 	if (paperGet_C >= 70)
 	{
@@ -411,8 +425,8 @@ string remark (int index)
 void classCalcul()
 {
 	int i=0;
-	double highCW = CW_contribution[0];  //declare highest CW is the first student
-	double lowestCW = CW_contribution[0]; //declare lowest CW is the first student
+	double highCW = CW_Total[0];  //declare highest CW is the first student
+	double lowestCW = CW_Total[0]; //declare lowest CW is the first student
 	
 	double AVG_CW = totalCW / totalStudent;
 	
@@ -420,13 +434,14 @@ void classCalcul()
 
 	while (i<totalStudent)
 	{
-		if(CW_contribution[i] > highCW) //compare comtribution other student with the highest CW
+		if(CW_Total[i] > highCW) //compare comtribution other student with the highest CW
 		{
-			highCW = CW_contribution[i];
+			highCW = CW_Total[i];
 		}
-		if (CW_contribution[i] < lowestCW) //compare comtribution other student with the lowest CW
+
+		if (CW_Total[i] < lowestCW) //compare comtribution other student with the lowest CW
 		{
-			lowestCW = CW_contribution[i];
+			lowestCW = CW_Total[i];
 		}
 		i++;
 	}
@@ -446,15 +461,15 @@ void studentsRisk ()
 	
 	while (i<totalStudent)
 	{
-		if(CW_contribution[i]>=40)
+		if(CW_Total[i]>=40)
 		{
 			exellents ++;
 		}
-		else if (CW_contribution[i]>=35)
+		else if (CW_Total[i]>=35)
 		{
 			goods ++;
 		}
-		else if (CW_contribution[i]>=25)
+		else if (CW_Total[i]>=25)
 		{
 			average ++;
 		}
@@ -491,7 +506,7 @@ void overallPrediction_report ()
 		 
 	for (int j=0; j<7; j++)
 	{
-		outFile << setw(9) << grade[j] << "\t";
+		outFile << setw(9) << GRADE[j] << "\t";
 	}
 	
 	outFile << endl;
@@ -504,7 +519,7 @@ void overallPrediction_report ()
              << setw(12) << matrix[i]
              << setw(30) << name[i]
              << fixed << setprecision(2) 
-             << setw(10) << CW_contribution[i];
+             << setw(10) << CW_Total[i];
 
 		for (int j=0; j<7; j++)
 		{
@@ -575,7 +590,7 @@ void individualResult_report()
 				}
 			}
 			
-			outFile << "Coursework Contribution (50%)  : "  << fixed << setprecision(2) << CW_contribution[i] << endl;
+			outFile << "Coursework Contribution (50%)  : "  << fixed << setprecision(2) << CW_Total[i] << endl;
 			
 			outFile << "-----------------------------------------------------------------------------\n";
 			outFile << "FINAL EXAMINATION PREDICTION\n";
@@ -588,8 +603,8 @@ void individualResult_report()
 				 
 			for (int m=0; m<7; m++)
 			{
-				outFile << left << setw(15) << grade[m]
-                  	    << setw(22) << range[m];
+				outFile << left << setw(15) << GRADE[m]
+                  	    << setw(22) << THRESHOLD[m];
 				
 				 if (finalPrediction[i][m] <= 0)
 				{
