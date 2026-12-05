@@ -5,7 +5,7 @@
 using namespace std;
 
 // Global variables 
-int CWmark [100][6]; // 6CW can be save for 100 student
+int CWmark [100][6]; // 6 CW marks can be saved for 100 student
 int matrix [100];
 string name [100];
 int totalStudent = 0; 
@@ -13,10 +13,10 @@ ifstream inFile;
 ofstream outFile;
 double CW_contribution [100];
 double finalPrediction[100][7]; 
-double totalCW = 0;
+double totalCW = 0; // Total CW contribution of the class
 const string GRADE [7] = { "A", "A-", "B+", "B", "B-", "C+", "C" };
 const int THRESHOLD[7] = {80, 70, 64, 58, 52, 46, 40}; // Threshold GRADE
-const int WEIGHT[6] = {10, 8, 10, 8, 8, 6};
+const double WEIGHT[6] = {10.0, 8.0, 10.0, 8.0, 8.0, 6.0};
 
 //funtions prototype
 void menu ();
@@ -80,7 +80,7 @@ int main ()
 				}
 				
 			default:
-				cout <<"wrong option\n"; // display if option less 1 or more than 4 
+				cout <<"Invalid option.\n"; // display if option less 1 or more than 4 
 				break;
 			
 		}
@@ -308,16 +308,16 @@ void CW_calculation ()
 	totalCW = 0; // reset total 
 	int i=0;
 	
-	while (i<totalStudent)
+	while (i < totalStudent)
 	{
 		CW_contribution[i] = 0; // every new student start CW contribution with 0
 		
-		for (int j=0; j<6; j++) // loop calculate CW contribution with all CW mark * thier WEIGHT
+		for (int j=0; j<6; j++) // loop calculate CW contribution with all CW mark * their WEIGHT
 		{
 			CW_contribution[i] += (CWmark[i][j]*1.0)*(WEIGHT[j]/100.0); // start calculation
 		}
 		
-		totalCW=totalCW + CW_contribution[i]; // calculate total CW contribution of this class
+		totalCW += CW_contribution[i]; // calculate total CW contribution of this class
 		i++;
 	}
 }
