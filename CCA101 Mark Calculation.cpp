@@ -283,7 +283,7 @@ void individual_result()
 	
 	if (!found) // check if user enter the right matrix number
 	{
-		cout << "\nStudnet ID not found!\n";
+		cout << "\nStudent ID not found!\n";
 	}
 }
 
@@ -344,7 +344,7 @@ string standing (int index)
 	
 	if (test >= 40)
 	{
-		return "Excelllent";
+		return "Excellent";
 	}
 	else if (test >= 35)
 	{
@@ -536,7 +536,7 @@ void individualResult_report()
 			outFile << "===============================================================\n\n";
 			
 			outFile << "Student ID   : " << matrix[i] << endl;
-			outFile << "student Name : " << name[i] << endl;
+			outFile << "Student Name : " << name[i] << endl;
 			
 			outFile << "\n-------------------------------------------------------------\n";
 			outFile << "COURSEWORK PERFORMANCE\n";
