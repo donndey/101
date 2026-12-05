@@ -10,6 +10,7 @@ const double MAX_CW = 50.0;
 int CWmark [100][6]; // 6CW can be save for 100 student
 int matrix [100];
 string name [100];
+void rangeStudent [100][7];
 int totalStudent = 0; 
 ifstream inFile;
 ofstream outFile;
@@ -30,6 +31,7 @@ void CW_calculation () ;
 void predictionGred (); 
 string standing (int);
 string risk (int);
+void marksNeeded()
 string remark(int);
 void classCalcul (); 
 void studentsRisk ();
@@ -319,25 +321,18 @@ void CW_calculation ()
 	}
 }
 
-double marksNeeded(double cw, int range)
+void marksNeeded()
 {
-    return range - CWmark;
-}
-
-// Print the result for one grade
-void printGradeResult(const string &grade, int range, double CWmark) {
-    double needed = marksNeeded(CWmark, range);
-    cout << grade << " (" << range << "+): ";
-
-    if (needed <= 0)
-        cout << "Achieved\n";                       // CW alone is enough
-    else if (needed > MAX_EXAM)
-        cout << "Not possible (needs " << needed << " > " << MAX_EXAM << ")\n";
-    else
-        cout << needed << " / " << MAX_EXAM << " in final exam\n";
+    for (int i=0; i<totalStudent; i+)
+	{
+		for (int j=0; j<7; j++)
+		{
+			markPaper[i][j] = (range[j] - CW_contribution [i] );
+		}
+	}
 }
 // prediction calculation
-/*void predictionGred ()
+void predictionGred ()
 {
 	int i=0;
 	
@@ -345,11 +340,11 @@ void printGradeResult(const string &grade, int range, double CWmark) {
 	{
 		for (int j=0;j<7; j++) //loop to store prediction
 		{
-			finalPrediction[i][j] = (range[j] - CW_contribution[i]) * 0.5; // calculation paper needed to get minimum mark of each gred 
+			finalPrediction[i][j] = markPaper[i][j]; // calculation paper needed to get minimum mark of each gred 
 		}
 		i++;
 	}
-}*/
+}
 
 // return standing based on CW contribution
 string standing (int index)

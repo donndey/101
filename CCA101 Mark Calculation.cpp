@@ -14,9 +14,9 @@ ofstream outFile;
 double CW_contribution [100];
 double finalPrediction[100][7]; 
 double totalCW = 0;
-const string grade [7] = { "A", "A-", "B+", "B", "B-", "C+", "C" };
-const int THRESHOLD[7] = {80, 70, 64, 58, 52, 46, 40}; // Threshold grade
-const int weight[6] = {10, 8, 10, 8, 8, 6};
+const string GRADE [7] = { "A", "A-", "B+", "B", "B-", "C+", "C" };
+const int THRESHOLD[7] = {80, 70, 64, 58, 52, 46, 40}; // Threshold GRADE
+const int WEIGHT[6] = {10, 8, 10, 8, 8, 6};
 
 //funtions prototype
 void menu ();
@@ -118,11 +118,11 @@ bool data ()
 		{
  		   inFile >> ws;   // ws(white space) use to skip space, tab, newline 
 
-  		   getline(inFile, name[totalStudent], '\t'); //accept name of the student with space
+  		   getline(inFile, name[totalStudent], '\t'); //accept name of the student with space until \t
 
   			  for (int i = 0; i < 6; i++) // loop for 6 CW 
   			  {
-  		      inFile >> CWmark[totalStudent][i];
+  		     	 inFile >> CWmark[totalStudent][i];
    			  }
   		   totalStudent++;
 		}
@@ -144,9 +144,9 @@ void overall_prediction ()
 		 << "NAME" << setw(12)
 		 << "CW Mark";
 	
-	for (int j=0; j<7; j++) // loop display all grade
+	for (int j=0; j<7; j++) // loop display all GRADE
 	{
-		cout << setw(9) << grade[j]<<"\t"; 
+		cout << setw(9) << GRADE[j]<<"\t"; 
 	}
 	
 	cout << "\n----------------------------------------------------------------------------------------------------------------------------------------------------------\n";
@@ -162,9 +162,13 @@ void overall_prediction ()
 
 		for (int j=0; j<7; j++) //loop either prediction gred is already c due to CW contribution 
 		{
-			if (finalPrediction[i][j] <=0 ) // condition prediction gred already achieved (CW_contribution already get pass the grade)
+			if (finalPrediction[i][j] <=0 ) // condition prediction gred already achieved (CW_contribution already get pass the GRADE)
 			{
 				cout <<left<< setw(10) << "Achieved\t"; 
+			}
+			else if (finalPrediction[i][j] > 100)
+			{
+				cout << "Impossible  ";  // CW + paper cannot get and A
 			}
 			else 
 			{
@@ -185,7 +189,7 @@ void individual_result()
 	int id;
 	bool found = false;
 	
-	cout << "Enter Matrix Number";
+	cout << "Enter Matrix Number: ";
 	cin >> id;
 	
 	int i=0;
@@ -241,18 +245,22 @@ void individual_result()
 			cout << "-----------------------------------------------------------------------------\n\n";
 
 			cout << left << setw(15)
-				 << "Target Grade" << setw(22)
+				 << "Target grade" << setw(22)
 				 << "Target Overall Mark"
 				 << "Required Final Exam Mark\n";
 				 
-			for (int m=0; m<7; m++) //loop display grade and THRESHOLD and the prediction to get the each grade
+			for (int m=0; m<7; m++) //loop display GRADE and THRESHOLD and the prediction to get the each GRADE
 			{
-				cout << left << setw(15) << grade[m]
+				cout << left << setw(15) << GRADE[m]
                      << setw(22) << THRESHOLD[m];
                      
-				if (finalPrediction[i][m] <= 0) // // condition prediction gred already achieved (CW_contribution already get pass the grade) 
+				if (finalPrediction[i][m] <= 0) // condition prediction gred already achieved (CW_contribution already get pass the GRADE) 
 				{
 					cout << "Achieved";
+				}
+				else if (finalPrediction[i][m] > 100)
+				{
+					cout << "Impossible ";  // CW + paper cannot get and A
 				}
                 else 
 				{
@@ -304,17 +312,15 @@ void CW_calculation ()
 	{
 		CW_contribution[i] = 0; // every new student start CW contribution with 0
 		
-		for (int j=0; j<6; j++) // loop calculate CW contribution with all CW mark * thier weight
+		for (int j=0; j<6; j++) // loop calculate CW contribution with all CW mark * thier WEIGHT
 		{
-			CW_contribution[i] += (static_cast<double>(CWmark[i][j])*(weight[j]/100.0)); // start calculation
+			CW_contribution[i] += (CWmark[i][j]*1.0)*(WEIGHT[j]/100.0); // start calculation
 		}
 		
 		totalCW=totalCW + CW_contribution[i]; // calculate total CW contribution of this class
 		i++;
 	}
 }
-
-//double marksNeeded()
 
 // prediction calculation
 void predictionGred ()
@@ -325,7 +331,7 @@ void predictionGred ()
 	{
 		for (int j=0;j<7; j++) //loop to store prediction
 		{
-			finalPrediction[i][j] = (THRESHOLD[j] - CW_contribution[i]) * 0.5; // calculation paper needed to get minimum mark of each gred 
+			finalPrediction[i][j] = (THRESHOLD[j] - CW_contribution[i]) / 0.5; // calculation paper needed to get minimum mark of each gred 
 		}
 		i++;
 	}
@@ -357,7 +363,7 @@ string standing (int index)
 //return risk base on final prediction
 string risk (int index)
 {
-	double paperGet_C = finalPrediction[index][6]; // minimun paper get C, index is the student looking for and 6 is the grade C 
+	double paperGet_C = finalPrediction[index][6]; // minimun paper get C, index is the student looking for and 6 is the GRADE C 
 	
 	if (paperGet_C >= 70)
 	{
@@ -476,7 +482,7 @@ void overallPrediction_report ()
 		 
 	for (int j=0; j<7; j++)
 	{
-		outFile << setw(9) << grade[j] << "\t";
+		outFile << setw(9) << GRADE[j] << "\t";
 	}
 	
 	outFile << endl;
@@ -497,7 +503,11 @@ void overallPrediction_report ()
 			{
 				outFile << setw(10) <<  "Achieved\t";
 			}
-			else 
+			else if (finalPrediction[i][j] > 100)
+			{
+	      		outFile << "Impossible  ";  // CW + paper cannot get and A
+			}
+			else  
 			{
 				outFile << fixed << setprecision(2) << setw(9) << finalPrediction[i][j] << "\t";
 			}
@@ -565,39 +575,8 @@ void individualResult_report()
 			outFile << "-----------------------------------------------------------------------------\n";
 			outFile << "FINAL EXAMINATION PREDICTION\n";
 			outFile << "-----------------------------------------------------------------------------\n\n";
-
-			outFile << left << setw(15)
-				 << "Target Grade" << setw(22)
-				 << "Target Overall Mark"
-				 << "Required Final Exam Mark\n";
-				 
-			for (int m=0; m<7; m++)
-			{
-				outFile << left << setw(15) << grade[m]
-                  	    << setw(22) << THRESHOLD[m];
-				
-				 if (finalPrediction[i][m] <= 0)
-				{
-					outFile <<  "Achieved";
-				}
-                else 
-				{
-					outFile << fixed << setprecision(2) << setw(10) << finalPrediction[i][m] << "\t";
-				}
-			outFile << endl;
-			}
-			
-			outFile << "\n-----------------------------------------------------------------------------\n";
-	 		outFile << "PERFORMANCE STATUS\n";
-	 		outFile << "-----------------------------------------------------------------------------\n";
-				 
-			outFile << "Current Standing : " << standing (i) << endl;
-			outFile << "Risk Category    : " << risk (i) <<endl;
-			
-			outFile << "Remarks:\n" << remark(i) << endl; 
 			
 			outFile.close();
 			i++;
-		}
-
+	}
 }
